@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph - Porfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <a class="skip-link" href="#content"> Skip to content</a>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">Portfolio</h1>
+            <nav aria-label="Primary">
+                <ul class="nav">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <button id="toggleMode" class="btn btn-outline">Light/Dark</button>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="hero" aria-labelledby="intro-title">
+            <div class="container">
+                <div class="hero-grid">
+                    <div id="hero-content">
+                        <h2 id="intro-title">Hi, I'm Joseph Renanh Polistico.</h2>
+                        <p class="lead"> I build simple, human-friendly web experiences.</p>
+                        <a class="btn" href="#projects"> See my work</a>
+                    </div>
+                <figure class="profile">
+                    <img src="IMGs/Portrait.jpg" alt="Protrait of Your Name" />
+                    <figcaption>Based in Butuan City, PH</figcaption>
+                </figure>
+                </div>
+                <a class="edbtn" onclick="openEdit('hero-content')">Edit</a>
+            </div>
+        </section>
+        
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <h2 id="about-title">About</h2>
+                <div class="editable" id="about-content">
+                    <p>I am a beginner web developer focused on clean, accessible interfaces. I enjoy CSS layout, semantic HTML, and learning by building.</p>
+                    <p>
+                        I am currently exploring <strong>HTML/CSS</strong> fundamentals and crafting small projects. You can reach me via <a href="#contact">email</a> or see my code on <a href="https://github.com/JrP67" target="_blank" rel="noopener">GitHub</a>
+                    </p>
+                </div>
+                <button class="edbtn" onclick="openEdit('about-content')">Edit</button>
+            </div>
+        </section>
+
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <h2 id="projects-title">Projects</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img src="IMGs/proja.PNG" alt="Screenshot of Project A" />
+                        <div class="card-body">
+                            <h3>Project A</h3>
+                            <p>A simple landing page using only HTML and CSS.</p>
+                            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">View</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="IMGs/Ponder.png" alt="Screenshot of Project B" />
+                        <div class="card-body">
+                            <h3>Project B</h3>
+                            <p>A responsive Portfolio layout with flexbox</p>
+                            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">View</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="IMGs/projc.PNG" alt="Screenshot of Project C" />
+                        <div class="card-body">
+                            <h3>Project C</h3>
+                            <p>A clean contact page with form styles</p>
+                            <a class="btn btn-outline" href="projc/projc.html" target="_blank" rel="noopener">View</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="container">
+                <h2 id="skills-title">Skills</h2>
+                <div class="editable" id="skills-content">
+                    <ul class="chips" role="list">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Resposive Design</li>
+                        <li>Visual Graphics Design</li>
+                        <li>Computer System Servicing</li>
+                    </ul>
+                </div>
+                <button class="edbtn" onclick="openEdit('skills-content')">Edit</button>
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="container"></h2>
+                <address>
+                    Email: <a href="mailto:gmpolisticojosephrenanh@exmaple.com">gmpolisticojosephrenanh@gmail.com</a><br />
+                    Location: Butuan City, Philippines
+                </address>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="site-footer">
+        <span id="year">2025</span> Joseph Renanh | Built with HTML & CSS
+    </footer>
+
+    <div id="editPopup" class="popup" style="display: none;">
+    <div class="popup-content">
+        <h3>Edit Content</h3>
+        <select id="editSelect" onchange="handleSelectChange()">
+            <option value="">Choose what to edit...</option>
+            <option value="title">Edit Title</option>
+            <option value="description">Edit Description</option>
+        </select>
+        <textarea id="editInput" placeholder="Enter new text"></textarea>
+        <div class="popup-buttons">
+            <button onclick="saveEdit()">Save</button>
+            <button onclick="closePopup()">Cancel</button>
+        </div>
+    </div>
+</div>
+<script>
+    let currentEditingId = '';
+    let currentSection = '';
+
+    function openEdit(elementId) {
+        const popup = document.getElementById('editPopup');
+        const elementToEdit = document.getElementById(elementId);
+        const select = document.getElementById('editSelect');
+        
+        // Reset the select element
+        select.value = '';
+        
+        // Show/hide select based on section
+        if (elementId === 'hero-content') {
+            select.style.display = 'block';
+            document.getElementById('editInput').style.display = 'none';
+        } else {
+            select.style.display = 'none';
+            document.getElementById('editInput').value = elementToEdit.innerText;
+            document.getElementById('editInput').style.display = 'block';
+        }
+        
+        popup.style.display = 'flex';
+        currentEditingId = elementId;
+    }
+
+    function handleSelectChange() {
+        const select = document.getElementById('editSelect');
+        const element = document.getElementById(currentEditingId);
+        const textarea = document.getElementById('editInput');
+        
+        if (select.value === 'title') {
+            textarea.value = element.querySelector('#intro-title').innerText;
+            currentSection = 'title';
+        } else if (select.value === 'description') {
+            textarea.value = element.querySelector('.lead').innerText;
+            currentSection = 'description';
+        }
+        
+        textarea.style.display = 'block';
+    }
+
+    function saveEdit() {
+        const newContent = document.getElementById('editInput').value;
+        
+        if (newContent.trim() === '') {
+            alert('Please enter some content');
+            return;
+        }
+
+        const element = document.getElementById(currentEditingId);
+        
+        if (currentEditingId === 'hero-content') {
+            if (currentSection === 'title') {
+                element.querySelector('#intro-title').textContent = newContent;
+            } else if (currentSection === 'description') {
+                element.querySelector('.lead').textContent = newContent;
+            }
+        } else if (currentEditingId === 'skills-content') {
+            const skills = newContent.split('\n').filter(skill => skill.trim());
+            element.innerHTML = `<ul class="chips" role="list">
+                ${skills.map(skill => `<li>${skill}</li>`).join('')}
+            </ul>`;
+        } else if (currentEditingId === 'about-content') {
+            const paragraphs = newContent.split('\n\n').filter(p => p.trim());
+            element.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+        } else {
+            element.textContent = newContent;
+        }
+        
+        closePopup();
+    }
+
+    function closePopup() {
+        const popup = document.getElementById('editPopup');
+        popup.style.display = 'none';
+        currentEditingId = '';
+        currentSection = '';
+        document.getElementById('editInput').value = '';
+        document.getElementById('editSelect').value = '';
+    }
+
+    document.getElementById('editPopup').addEventListener('click', function(event) {
+        if (event.target === this) {
+            closePopup();
+        }
+    });
+</script>
+<script>
+    document.getElementById('toggleMode').addEventListener('click', function() {
+        document.body.classList.toggle('light-mode');
+    });
+</script>
+</body>
+
+</html>
+
